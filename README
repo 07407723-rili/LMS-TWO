@@ -1,0 +1,87 @@
+# LMS Two - Learning Management System
+
+A simple Learning Management System (LMS) built using:
+
+- Node.js + Express (Backend API)
+- Sequelize (MySQL ORM)
+- MongoDB (Additional storage)
+- Vanilla JavaScript (Frontend)
+- HTML + CSS
+
+---
+
+## Features
+
+### Faculty
+- Create classes with auto-generated class codes
+- Post activities/assignments
+- View student submissions
+- Post announcements
+
+### Students
+- Join classes using class code
+- View activities
+- Submit assignments
+- View announcements
+
+---
+
+## Tech Stack
+
+- Node.js
+- Express.js
+- MySQL (Sequelize)
+- MongoDB
+- JavaScript (Frontend)
+- HTML/CSS
+
+---
+
+## Project Structure
+
+```
+client/        Frontend (HTML, CSS, JS)
+server/        Node.js backend (Express API)
+php-api/       Legacy PHP backend modules
+node_modules/  Dependencies
+server.js      Main backend entry point
+
+## Setup Instructions
+
+### 1. Install dependencies
+```bash
+
+npm install
+
+### 2. Setup environment variables
+
+Create a `.env` file:
+
+MONGO_URI=mongodb://127.0.0.1:27017/lms
+PORT=5000
+
+### 3. Start backend server
+```bash
+node server.j
+
+
+### 4. Run frontend
+Open:
+
+client/dashboard.html
+
+or use Live Server.
+
+## Database Setup
+Make sure MySQL is running (XAMPP recommended).
+
+Database name:
+lms_db
+```
+
+## API Base URL
+http://localhost:5000/api
+``
+
+## Author
+Jaidan Gabriel O. Rili

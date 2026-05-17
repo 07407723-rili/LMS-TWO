@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>LMS Dashboard</title>
+
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/toast.css">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+
+    <h2>LMS</h2>
+
+    <button onclick="showSection('classesSection')">📚 Classes</button>
+    <button onclick="showSection('activitiesSection')">📝 Activities</button>
+    <button onclick="showSection('calendarSection')">📅 Calendar</button>
+    <button onclick="showSection('peopleSection')">👥 People</button>
+    <button onclick="showSection('announcementsSection')">📢 Announcements</button>
+
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+<div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <h1>Dashboard</h1>
+        <div id="roleBadge">USER</div>
+    </div>
+
+    <!-- ================= STATS ================= -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3 id="totalClasses">0</h3>
+            <p>Classes</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="pendingCount">0</h3>
+            <p>Pending</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="submittedCount">0</h3>
+            <p>Submitted</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="roleText">STUDENT</h3>
+            <p>Role</p>
+        </div>
+
+    </div>
+
+    <!-- ================= CLASSES ================= -->
+    <div id="classesSection" class="section active">
+
+        <h2>My Classes</h2>
+
+        <div id="classList" class="card-grid"></div>
+
+        <!-- FACULTY PANEL -->
+        <div id="facultyPanel" class="panel">
+            <h3>Faculty Actions</h3>
+
+            <button type="button" onclick="openModal('createClassModal')">
+                ➕ Create Class
+            </button>
+        </div>
+
+        <!-- STUDENT PANEL -->
+        <div id="studentPanel">
+            <button onclick="openModal('joinClassModal')">
+                🔑 Join Class
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ================= ACTIVITIES ================= -->
+    <div id="activitiesSection" class="section">
+
+        <h2>Activities</h2>
+
+        <div class="card">
+
+            <input id="cwTitle" placeholder="Title">
+            <input id="cwDesc" placeholder="Description">
+            <input id="cwDue" type="date">
+
+            <button onclick="createWork()">Create Activity</button>
+
+        </div>
+
+        <div id="activityList" class="card-grid"></div>
+
+    </div>
+
+    <!-- ================= CALENDAR ================= -->
+    <div id="calendarSection" class="section">
+        <h2>Calendar</h2>
+        <div class="card">No events yet.</div>
+    </div>
+
+    <!-- ================= PEOPLE ================= -->
+    <div id="peopleSection" class="section">
+        <h2>People</h2>
+        <div id="peopleContent"></div>
+    </div>
+
+    <!-- ================= ANNOUNCEMENTS ================= -->
+    <div id="announcementsSection" class="section">
+
+        <h2>Announcements</h2>
+
+        <div class="card">
+            <input id="announcementText" placeholder="Write announcement">
+            <button onclick="postAnnouncement()">Post</button>
+        </div>
+
+        <div id="announcementList"></div>
+
+    </div>
+
+</div>
+
+<!-- ================= MODALS (🔥 THIS WAS MISSING) ================= -->
+
+<!-- CREATE CLASS MODAL -->
+<div id="createClassModal" class="modal hidden">
+    <div class="card">
+        <h3>Create Class</h3>
+
+        <input id="subject" placeholder="Subject Name">
+        <input id="section" placeholder="Section">
+
+        <button onclick="createClass()">
+            Create Class
+        </button>
+
+        <button onclick="closeModal('createClassModal')">
+            Cancel
+        </button>
+    </div>
+</div>
+
+<!-- JOIN CLASS MODAL -->
+<div id="joinClassModal" class="modal hidden">
+    <div class="card">
+        <h3>Join Class</h3>
+
+        <input id="joinCode" placeholder="Enter class code">
+
+        <button onclick="joinClass()">Join Class</button>
+        <button onclick="closeModal('joinClassModal')">Cancel</button>
+    </div>
+</div>
+
+<!-- ================= TOAST ================= -->
+<div id="toastContainer"></div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="./js/api.js"></script>
+<script src="./js/dashboard.js"></script>
+
+<script>
+
+/* ================= SECTION SWITCH ================= */
+function showSection(id) {
+    document.querySelectorAll(".section")
+        .forEach(s => s.classList.remove("active"));
+
+    document.getElementById(id)?.classList.add("active");
+}
+
+/* ================= CREATE ACTIVITY ================= */
+async function createWork() {
+    try {
+
+        if (!currentClassId) {
+            return alert("Select a class first");
+        }
+
+        const title = document.getElementById("cwTitle").value;
+        const desc = document.getElementById("cwDesc").value;
+        const due = document.getElementById("cwDue").value;
+
+        if (!title || !desc) {
+            return alert("Fill all fields");
+        }
+
+        await createActivity({
+            classId: currentClassId,
+            title,
+            description: desc,
+            dueDate: due,
+            userId
+        });
+
+        alert("Activity created!");
+
+        loadPendingActivities();
+
+    } catch (err) {
+        console.log(err);
+        alert("Failed to create activity");
+    }
+}
+
+/* ================= ANNOUNCEMENT ================= */
+function postAnnouncement() {
+
+    const text = document.getElementById("announcementText");
+
+    if (!text.value) return alert("Write something");
+
+    document.getElementById("announcementList").innerHTML += `
+        <div class="card">${text.value}</div>
+    `;
+
+    text.value = "";
+}
+
+</script>
+
+</body>
+</html>
